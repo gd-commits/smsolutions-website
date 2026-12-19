@@ -187,3 +187,8 @@ Fabrics and Services fly-out menus, sticky section sub-nav on Fabrics and Servic
   Honeypot `_honey`, `_captcha=false`, `_template=table`, `_next` = /thanks.html (new page, noindex).
   FormSubmit needs a one-time activation: the first submission sends an "Activate form" email to gd@.
   Buttons read "Send to SMS team". mailto and copy remain as fallbacks.
+- v7.3b: forms switched from FormSubmit to **Splitforms** (user's account, free plan 500/month), endpoint
+  https://splitforms.com/api/submit, access_key 8bb7e214…ea8 (public by design; lock to domain in dashboard).
+  Fields: subject, from_name, replyto (set to the buyer's email), redirect=/thanks.html, botcheck honeypot.
+  Photo upload removed: Splitforms file uploads need a paid plan plus a Storage integration.
+  Notification address is set in the Splitforms dashboard (should be gd@smsolutions.net.in).
