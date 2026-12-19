@@ -161,3 +161,13 @@ Nav/card versions use `currentColor` (ink); favicon.svg strokes #1c2334.
     are light features, not yarn) with slightly reduced size/alpha so the ivory yarn leads.
 - Verified: shaders compile on desktop + mobile branches, zero console errors, all
   interactions re-tested green, no horizontal overflow at 1440/834/390.
+
+## v6 update (19 Dec 2026 — two doors + Fabrics page)
+- **Two doors:** home page now leads to *Furnishing fabrics* (new `fabrics.html`) and *Sourcing & technology services* (existing sections). Hero sub and CTAs updated; new `#doors` section after the hero.
+- **Navigation grouped** from 8 items to 5: Fabrics · Services (menu: Sourcing, Quality & inspection, Compliance, Shipment, How we work) · Technology · About · Contact. New mobile menu (there was none below 768px).
+- **fabrics.html:** production-photo hero, PFP/RFD base programme grid, "Under production" photos, all 26 qualities as filterable cards (type, weight) with a "Request a header" mailto per quality, finished-fabric options, header-to-order steps, quality panel, contact. Photos in `assets/`. No WebGL on this page, so it loads fast.
+- **Founder** named on the home page: Gurudevan (no phone or photo published, by choice).
+- Chat guide: new "Do you sell fabric?" topic.
+- New files: `fabrics.html`, `site-v6.css`, `site-v6.js`, `assets/`. `style.css` untouched; `script.js` only gained the chat topic.
+- No mill or partner names appear anywhere. The collection PDF is sent on request, not published (it carries a phone number).
+- Still open: region-card figures (lead times, MOQs) from v3 remain placeholders to replace or remove.

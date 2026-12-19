@@ -67,9 +67,12 @@ if (HOVER && !REDUCED) {
   var MAIL = 'mailto:INFO@SMSOLUTIONS.NET.IN';
 
   var TOPICS = {
+    fabrics: { label: 'Do you sell fabric?', reply:
+      "Yes. We supply woven furnishing fabrics from our production base in South India — cotton, cotton-linen, linen, poly-cotton-linen and cotton-hemp — as PFP or RFD bases for printing and dyeing, or finished with dyeing, printing, embroidery, dobby and yarn-dyed effects. The full collection, with specifications, is on our Fabrics page, and headers are free.",
+      next: ['mail', 'who', 'start'] },
     who: { label: 'Who are you?', reply:
       "We're Spend Matters Solutions — a textile and apparel sourcing, quality, compliance and AI technology partner. Not a trader, not a traditional buying agent. Roughly 20 years on the sourcing and quality side, plus a technology team that builds around it.",
-      next: ['what', 'where', 'ai', 'start'] },
+      next: ['fabrics', 'what', 'where', 'ai', 'start'] },
     what: { label: 'What do you do?', reply:
       "Four things, and you can take one or all: 1) Global sourcing — factory identification, qualification, negotiation and follow-up. 2) Independent inspection — fabric and base material through to final, at your AQL. 3) Compliance and traceability — audits, certificates, testing and documentation. 4) Custom AI and SaaS for a specific department. Shipment intelligence runs across all four.",
       next: ['ai', 'inspect', 'where', 'start'] },
@@ -152,7 +155,7 @@ if (HOVER && !REDUCED) {
 
   function greet() {
     botSay("Hi! This is the SMS Team guide. Ask about sourcing, inspection, compliance or the AI side — or tell us what's slowing your team down.",
-      function () { showChips(['who', 'what', 'inspect', 'ai', 'start']); });
+      function () { showChips(['fabrics', 'who', 'what', 'inspect', 'ai', 'start']); });
   }
 
   /* gentle nudge: after 18s on page, wiggle the launcher once */

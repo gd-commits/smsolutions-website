@@ -1,4 +1,4 @@
-# Spend Matters — website (v4)
+# Spend Matters — website (v6)
 
 Warm champagne theme · signature wordmark · yarn-sphere WebGL scene · "Fabric" chat guide.
 Static site — no build step, no backend.
