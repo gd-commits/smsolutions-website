@@ -6,7 +6,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const DATA = window.SMS_FABRICS || [];
-  const MAIL = 'info@smsolutions.net.in';
+  const MAIL = 'gd@smsolutions.net.in', CC = 'info@smsolutions.net.in';
+  const mailto = (subj, body) => `mailto:${MAIL}?cc=${CC}&subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byCode = c => DATA.find(f => f.code === c);
   const spec = f => `${f.comp} · ${f.gsm} g/m²`;
@@ -43,9 +44,10 @@
 
   function mailtoHref() {
     const lines = list.map(c => { const f = byCode(c); return `- ${f.code} ${f.name} (${spec(f)})`; }).join('\n');
-    const subj = list.length ? `Header request: ${list.length} ${list.length === 1 ? 'quality' : 'qualities'}` : 'Header request';
-    const body = `Hello Gurudevan,\n\nPlease send headers with prices for:\n${lines || '- (qualities)'}\n\nName:\nCompany:\nCountry:\nCourier address:\n\nThank you.`;
-    return `mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    const subj = list.length ? `Swatch request: ${list.length} ${list.length === 1 ? 'quality' : 'qualities'}` : 'Swatch request';
+    const needs = $$('.needs input:checked').map(i => '- ' + i.value).join('\n') || '- Physical swatch';
+    const body = `Hello Gurudevan,\n\nPlease send the following for these qualities:\n${needs}\n\nQualities:\n${lines || '- (qualities)'}\n\nName:\nCompany:\nCountry:\nCourier address:\n\nThank you.`;
+    return mailto(subj, body);
   }
   function plainList() {
     return list.map(c => { const f = byCode(c); return `${f.code} ${f.name} (${spec(f)})`; }).join('\n');
@@ -57,13 +59,13 @@
     $('.list', drawer).innerHTML = list.length ? list.map(c => {
       const f = byCode(c);
       return `<div class="it"><img src="assets/fabrics/${f.code}.jpg" alt=""><div><b>${esc(f.name)}</b><span>${f.code} · ${esc(spec(f))}</span></div><button type="button" data-rm="${f.code}">Remove</button></div>`;
-    }).join('') : '<p class="none">Your request is empty.<br>Add qualities from the collection.</p>';
+    }).join('') : '<p class="none">Your request is empty.<br>Add qualities from the collection, or use the swatch request builder.</p>';
     $('.send', drawer).href = mailtoHref();
     $('.send', drawer).classList.toggle('ghost', !list.length);
   }
   function toggle(c) {
     if (has(c)) { list = list.filter(x => x !== c); say('Removed from your request'); }
-    else { list.push(c); say(`${byCode(c).name} added to your request`); }
+    else { list.push(c); say(`${byCode(c).name} added to your swatch request`); }
     save(); sync();
   }
   const openDrawer = () => { if (!drawer) return; closeModal(); drawer.classList.add('open'); scrim.classList.add('open'); };
@@ -77,12 +79,13 @@
     else if (t.classList.contains('bagbtn') || 'openReq' in t.dataset) { openDrawer(); }
     else if ('close' in t.dataset) { closeDrawer(); closeModal(); }
     else if ('copy' in t.dataset) {
-      const txt = `To: ${MAIL}\n\n${plainList() || ''}`;
+      const txt = `To: ${MAIL} (cc ${CC})\n\n${plainList() || ''}`;
       navigator.clipboard && navigator.clipboard.writeText(txt).then(() => say('List copied'), () => say(MAIL));
     }
     else if (t.dataset.view) { openModal(t.dataset.view); }
   });
   if (scrim) scrim.addEventListener('click', () => { closeDrawer(); closeModal(); });
+  $$('.needs input').forEach(i => i.addEventListener('change', sync));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDrawer(); closeModal(); }
     if (modal && modal.classList.contains('open') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) step(e.key === 'ArrowRight' ? 1 : -1);
@@ -156,6 +159,42 @@
     $('.arrows .l').addEventListener('click', () => shelf.scrollBy({ left: -by() * 2, behavior: 'smooth' }));
     $('.arrows .r').addEventListener('click', () => shelf.scrollBy({ left: by() * 2, behavior: 'smooth' }));
     shelf.addEventListener('keydown', e => { if (e.key === 'ArrowRight') shelf.scrollBy({ left: by(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') shelf.scrollBy({ left: -by(), behavior: 'smooth' }); });
+  }
+
+  /* ---------- swatch request builder ---------- */
+  const dv = $('#dv');
+  if (dv) {
+    const vals = n => $$(`input[name="${n}"]:checked`, dv).map(i => i.value);
+    const val = id => ($('#' + id) || {}).value || '';
+    const w = $('#dv-weight'), wo = $('#dv-wout');
+    function spec() {
+      return [
+        ['Fibre', vals('fibre').join(', ')], ['Construction', vals('cons').join(', ')], ['Weight', w.value + ' g/m² (approx.)'],
+        ['Width', vals('width').join(', ')], ['Supply as', vals('supply').join(', ')], ['End use', vals('use').join(', ')],
+        ['Performance', vals('perf').join(', ')], ['Quantity per colour', vals('qty').join(', ')], ['Closest quality', val('dv-ref')],
+        ['Send me', vals('send').join(', ')]
+      ];
+    }
+    function who() { return [['Name', val('dv-name')], ['Company', val('dv-company')], ['Country', val('dv-country')], ['Email', val('dv-email')], ['Notes', val('dv-notes')]]; }
+    function text() {
+      const s = spec().filter(r => r[1]).map(r => `${r[0]}: ${r[1]}`).join('\n');
+      const p = who().map(r => `${r[0]}: ${r[1]}`).join('\n');
+      return `Hello Gurudevan,\n\nPlease send a swatch to this specification:\n\n${s}\n\n${p}\n\n(Reference photo attached, if any.)\n\nThank you.`;
+    }
+    function upd() {
+      wo.textContent = w.value + ' g/m²';
+      $('#dv-out').innerHTML = spec().map(r => `<div><dt>${r[0]}</dt><dd${r[1] ? '' : ' class="nil"'}>${esc(r[1] || 'Not chosen')}</dd></div>`).join('');
+      const subj = 'Swatch request' + (val('dv-company') ? ' – ' + val('dv-company') : '');
+      $('#dv-send').href = mailto(subj, text());
+    }
+    dv.addEventListener('input', upd); dv.addEventListener('change', upd);
+    dv.addEventListener('submit', e => e.preventDefault());
+    $('#dv-copy').addEventListener('click', () => {
+      const t = `To: ${MAIL} (cc ${CC})\n\n` + text();
+      navigator.clipboard && navigator.clipboard.writeText(t).then(() => say('Specification copied'), () => say('Copy did not work in this browser'));
+    });
+    $$('.pills input[type=radio]', dv).forEach(r => r.addEventListener('click', () => { if (r.dataset.was === '1') { r.checked = false; r.dataset.was = ''; upd(); } else { $$(`input[name="${r.name}"]`, dv).forEach(x => x.dataset.was = ''); r.dataset.was = '1'; } }));
+    upd();
   }
 
   /* ---------- sub-nav highlight ---------- */

@@ -175,3 +175,9 @@ Fabrics and Services fly-out menus, sticky section sub-nav on Fabrics and Servic
 - v7.1: all dark sections switched to the light theme; headings 600 weight; hairline borders instead of shadows.
 - **Creative Tex, Komarapalayam, Tamil Nadu** is now named on the site as the production base and "sister concern"
   (user's instruction, 19 Dec 2026). This replaces the earlier rule of not naming the mill. New home section #base.
+- v7.2: location removed from page tops; About/Contact now show **Export: Spend Matters Solutions** and
+  **Domestic · production base: Creative Tex, Komarapalayam, Tamil Nadu**. New basket-weave logo mark (favicon too).
+  gd@smsolutions.net.in is the main contact (info@ in copy). "Headers" renamed "swatches" in buyer-facing text.
+  New Fabrics section #develop: swatch request builder (fibre, construction, weight slider, width, supply,
+  end use, performance, quantity, reference quality, what to send) with live summary, mailto and copy.
+  The request drawer asks what to send with each quality (swatch, technical data sheet, images, price).
