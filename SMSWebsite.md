@@ -172,3 +172,6 @@ Fabrics and Services fly-out menus, sticky section sub-nav on Fabrics and Servic
   "Add to request" header list (localStorage) with a drawer that sends one email listing all chosen qualities.
 - Services condensed onto services.html. Region cards no longer carry placeholder lead times or MOQs.
 - Founder named (Gurudevan); no phone or photo published.
+- v7.1: all dark sections switched to the light theme; headings 600 weight; hairline borders instead of shadows.
+- **Creative Tex, Komarapalayam, Tamil Nadu** is now named on the site as the production base and "sister concern"
+  (user's instruction, 19 Dec 2026). This replaces the earlier rule of not naming the mill. New home section #base.
