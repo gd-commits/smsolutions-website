@@ -161,3 +161,14 @@ Nav/card versions use `currentColor` (ink); favicon.svg strokes #1c2334.
     are light features, not yarn) with slightly reduced size/alpha so the ivory yarn leads.
 - Verified: shaders compile on desktop + mobile branches, zero console errors, all
   interactions re-tested green, no horizontal overflow at 1440/834/390.
+
+## v7 redesign (19 Dec 2026)
+User rejected v6 (looked clumsy; 3D background not professional; remove weave close-up circles).
+v7 is a full rebuild in a clean product-catalogue style (Apple-like): white/#f5f5f7 bands,
+#1d1d1f text, #0071e3 actions, system/Inter type, large photos, sticky translucent nav with
+Fabrics and Services fly-out menus, sticky section sub-nav on Fabrics and Services pages.
+- Removed: WebGL/three.js scene, Great Vibes script wordmark, cream theme, scripted chat guide, all macro images.
+- Fabrics page: search; filters by type, weight and use; detail view with prev/next and arrow keys;
+  "Add to request" header list (localStorage) with a drawer that sends one email listing all chosen qualities.
+- Services condensed onto services.html. Region cards no longer carry placeholder lead times or MOQs.
+- Founder named (Gurudevan); no phone or photo published.
