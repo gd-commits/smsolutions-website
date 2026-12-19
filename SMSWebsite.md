@@ -181,3 +181,9 @@ Fabrics and Services fly-out menus, sticky section sub-nav on Fabrics and Servic
   New Fabrics section #develop: swatch request builder (fibre, construction, weight slider, width, supply,
   end use, performance, quantity, reference quality, what to send) with live summary, mailto and copy.
   The request drawer asks what to send with each quality (swatch, technical data sheet, images, price).
+- v7.3: both request paths send directly (no email app) through FormSubmit.co to gd@smsolutions.net.in, cc info@.
+  Swatch builder posts multipart with an optional reference photo (max 8 MB; FormSubmit allows 10 MB total).
+  Request drawer posts the chosen qualities plus name, company, email, country and courier address.
+  Honeypot `_honey`, `_captcha=false`, `_template=table`, `_next` = /thanks.html (new page, noindex).
+  FormSubmit needs a one-time activation: the first submission sends an "Activate form" email to gd@.
+  Buttons read "Send to SMS team". mailto and copy remain as fallbacks.

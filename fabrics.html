@@ -100,7 +100,14 @@
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow rv">Swatch request</p><h2 class="rv">Specify your fabric.<br>We send the swatch.</h2>
       <p class="lede rv">Choose the options that matter to you. We reply with a swatch, its technical data sheet and images — for one of our qualities, or a new development to your brief.</p></div>
-    <form class="dv" id="dv" novalidate>
+    <form class="dv" id="dv" action="https://formsubmit.co/gd@smsolutions.net.in" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" id="dv-subject" value="Swatch request from the website">
+      <input type="hidden" name="_cc" value="info@smsolutions.net.in">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://www.smsolutions.net.in/thanks.html">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div id="dv-hidden"></div>
       <div class="dv-form">
         <fieldset><legend>Fibre</legend><div class="pills"><label class="pill"><input type="radio" name="fibre" id="dv-fibre-0" value="100% cotton"><span>100% cotton</span></label><label class="pill"><input type="radio" name="fibre" id="dv-fibre-1" value="Cotton-linen"><span>Cotton-linen</span></label><label class="pill"><input type="radio" name="fibre" id="dv-fibre-2" value="100% linen"><span>100% linen</span></label><label class="pill"><input type="radio" name="fibre" id="dv-fibre-3" value="Poly-cotton-linen"><span>Poly-cotton-linen</span></label><label class="pill"><input type="radio" name="fibre" id="dv-fibre-4" value="Cotton-hemp"><span>Cotton-hemp</span></label><label class="pill"><input type="radio" name="fibre" id="dv-fibre-5" value="Open to suggestion"><span>Open to suggestion</span></label></div></fieldset>
         <fieldset><legend>Construction</legend><div class="pills"><label class="pill"><input type="radio" name="cons" id="dv-cons-0" value="Satin"><span>Satin</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-1" value="Oxford"><span>Oxford</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-2" value="Plain"><span>Plain</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-3" value="Slub texture"><span>Slub texture</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-4" value="Herringbone twill"><span>Herringbone twill</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-5" value="Dobby"><span>Dobby</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-6" value="Yarn-dyed stripe or check"><span>Yarn-dyed stripe or check</span></label><label class="pill"><input type="radio" name="cons" id="dv-cons-7" value="Open to suggestion"><span>Open to suggestion</span></label></div></fieldset>
@@ -117,20 +124,21 @@
         <fieldset><legend>Send me</legend><div class="pills"><label class="pill"><input type="checkbox" name="send" id="dv-send-0" value="Physical swatch" checked><span>Physical swatch</span></label><label class="pill"><input type="checkbox" name="send" id="dv-send-1" value="Technical data sheet" checked><span>Technical data sheet</span></label><label class="pill"><input type="checkbox" name="send" id="dv-send-2" value="High-resolution images" checked><span>High-resolution images</span></label><label class="pill"><input type="checkbox" name="send" id="dv-send-3" value="Price (FOB)"><span>Price (FOB)</span></label></div></fieldset>
         <fieldset class="who"><legend>Your details</legend>
           <div class="fields">
-            <label>Name<input id="dv-name" type="text" autocomplete="name"></label>
-            <label>Company<input id="dv-company" type="text" autocomplete="organization"></label>
-            <label>Country<input id="dv-country" type="text" autocomplete="country-name"></label>
-            <label>Email<input id="dv-email" type="email" autocomplete="email"></label>
-            <label class="wide">Notes, colours or references<textarea id="dv-notes" rows="3" placeholder="Colour references, target price, delivery window"></textarea></label>
+            <label>Name *<input id="dv-name" name="Name" type="text" autocomplete="name" required></label>
+            <label>Company *<input id="dv-company" name="Company" type="text" autocomplete="organization" required></label>
+            <label>Country<input id="dv-country" name="Country" type="text" autocomplete="country-name"></label>
+            <label>Email *<input id="dv-email" name="email" type="email" autocomplete="email" required></label>
+            <label class="wide">Notes, colours or references<textarea id="dv-notes" name="Notes" rows="3" placeholder="Colour references, target price, delivery window"></textarea></label>
+            <label class="wide">Reference photo <small>optional · JPG or PNG, up to 8 MB</small><input id="dv-photo" name="attachment" type="file" accept="image/*"></label>
           </div></fieldset>
       </div>
       <aside class="dv-sum">
         <div class="card">
           <h3>Your specification</h3>
           <dl id="dv-out"></dl>
-          <a class="btn" id="dv-send" href="mailto:gd@smsolutions.net.in">Send to Gurudevan</a>
-          <button type="button" class="btn ghost" id="dv-copy">Copy specification</button>
-          <p class="hint">Opens your email app, addressed to gd@smsolutions.net.in with info@ in copy. Have a reference photo? Attach it to the email before you send.</p>
+          <button type="submit" class="btn" id="dv-submit">Send to SMS team</button>
+          <p class="err" id="dv-err" role="alert"></p>
+          <p class="hint">Sent straight to the SMS team (gd@smsolutions.net.in). We reply within one working day. Prefer email? <a id="dv-send" href="mailto:gd@smsolutions.net.in">Use your email app</a> or <button type="button" class="linkbtn" id="dv-copy">copy the specification</button>.</p>
         </div>
       </aside>
     </form>
@@ -202,7 +210,7 @@
     <div class="sec-head center"><p class="eyebrow rv">Contact</p>
       <h2 class="rv">Tell us what you buy.<br>We will send swatches.</h2>
       <p class="lede rv">Name a quality from the collection, or describe a fabric you would like developed. Gurudevan, our founder, reads every request himself.</p>
-      <div class="ctas rv"><a class="btn" href="mailto:gd@smsolutions.net.in?cc=info@smsolutions.net.in&amp;subject=Fabric%20enquiry">Email Gurudevan</a><a class="more" href="fabrics.html#develop">Build a swatch request</a></div>
+      <div class="ctas rv"><a class="btn" href="fabrics.html#develop">Send a request to the SMS team</a><a class="more" href="mailto:gd@smsolutions.net.in?cc=info@smsolutions.net.in&amp;subject=Fabric%20enquiry">Or email gd@smsolutions.net.in</a></div>
     </div>
     <div class="ents">
       <div class="ent rv"><span class="tag">Export</span><h3>Spend Matters Solutions</h3><p>Buyers, development, sampling and export.</p>
@@ -247,11 +255,26 @@
     <label><input type="checkbox" id="nd-img" value="High-resolution images" checked> High-resolution images</label>
     <label><input type="checkbox" id="nd-price" value="Price (FOB)"> Price (FOB)</label>
   </div>
-  <footer>
-    <a class="btn send" href="mailto:gd@smsolutions.net.in">Send request by email</a>
-    <button type="button" class="btn ghost" data-copy>Copy list</button>
-    <p class="hint">Opens your email app, addressed to gd@smsolutions.net.in</p>
-  </footer>
+  <form class="rq" id="rq" action="https://formsubmit.co/gd@smsolutions.net.in" method="POST">
+    <input type="hidden" name="_subject" id="rq-subject" value="Swatch request from the website">
+    <input type="hidden" name="_cc" value="info@smsolutions.net.in">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://www.smsolutions.net.in/thanks.html">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="Qualities" id="rq-q">
+    <input type="hidden" name="Send me" id="rq-n">
+    <div class="rq-f">
+      <input id="rq-name" name="Name" placeholder="Name *" autocomplete="name" required>
+      <input id="rq-company" name="Company" placeholder="Company *" autocomplete="organization" required>
+      <input id="rq-email" name="email" type="email" placeholder="Email *" autocomplete="email" required>
+      <input id="rq-country" name="Country" placeholder="Country" autocomplete="country-name">
+      <textarea id="rq-addr" name="Courier address" rows="2" placeholder="Courier address for the swatches"></textarea>
+    </div>
+    <p class="err" id="rq-err" role="alert"></p>
+    <button type="submit" class="btn">Send to SMS team</button>
+    <p class="hint">Sent straight to the SMS team. Prefer email? <a class="send" href="mailto:gd@smsolutions.net.in">Use your email app</a> · <button type="button" class="linkbtn" data-copy>Copy list</button></p>
+  </form>
 </aside>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="js/fabrics-data.js"></script>

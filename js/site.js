@@ -61,7 +61,6 @@
       return `<div class="it"><img src="assets/fabrics/${f.code}.jpg" alt=""><div><b>${esc(f.name)}</b><span>${f.code} · ${esc(spec(f))}</span></div><button type="button" data-rm="${f.code}">Remove</button></div>`;
     }).join('') : '<p class="none">Your request is empty.<br>Add qualities from the collection, or use the swatch request builder.</p>';
     $('.send', drawer).href = mailtoHref();
-    $('.send', drawer).classList.toggle('ghost', !list.length);
   }
   function toggle(c) {
     if (has(c)) { list = list.filter(x => x !== c); say('Removed from your request'); }
@@ -89,6 +88,18 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDrawer(); closeModal(); }
     if (modal && modal.classList.contains('open') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  /* ---------- request list form ---------- */
+  const rq = $('#rq');
+  if (rq) rq.addEventListener('submit', e => {
+    const err = $('#rq-err'); err.textContent = '';
+    const v = id => $('#' + id).value.trim();
+    if (!list.length) { e.preventDefault(); err.textContent = 'Add at least one quality from the collection first.'; return; }
+    if (!v('rq-name') || !v('rq-company') || !/^\S+@\S+\.\S+$/.test(v('rq-email'))) { e.preventDefault(); err.textContent = 'Please add your name, company and a valid email.'; return; }
+    $('#rq-q').value = plainList();
+    $('#rq-n').value = $$('.needs input:checked').map(i => i.value).join(', ') || 'Physical swatch';
+    $('#rq-subject').value = `Swatch request: ${list.length} ${list.length === 1 ? 'quality' : 'qualities'} – ${v('rq-company')} (website)`;
   });
 
   /* ---------- fabric card ---------- */
@@ -188,7 +199,19 @@
       $('#dv-send').href = mailto(subj, text());
     }
     dv.addEventListener('input', upd); dv.addEventListener('change', upd);
-    dv.addEventListener('submit', e => e.preventDefault());
+    dv.addEventListener('submit', e => {
+      const err = $('#dv-err'); err.textContent = '';
+      const miss = ['dv-name', 'dv-company', 'dv-email'].filter(id => !val(id).trim());
+      const ph = $('#dv-photo').files[0];
+      if (miss.length) { e.preventDefault(); err.textContent = 'Please add your name, company and email so we can reply.'; $('#' + miss[0]).focus(); return; }
+      if (!/^\S+@\S+\.\S+$/.test(val('dv-email'))) { e.preventDefault(); err.textContent = 'Please check your email address.'; $('#dv-email').focus(); return; }
+      if (ph && ph.size > 8 * 1024 * 1024) { e.preventDefault(); err.textContent = 'The photo is larger than 8 MB. Please choose a smaller one.'; return; }
+      $('#dv-subject').value = 'Swatch request' + (val('dv-company') ? ' – ' + val('dv-company') : '') + ' (website)';
+      $('#dv-hidden').innerHTML = spec().map(r => `<input type="hidden" name="${esc(r[0])}" value="${esc(r[1] || '—')}">`).join('');
+      $$('.pills input', dv).forEach(i => i.disabled = true);
+      $('#dv-submit').textContent = 'Sending…';
+    });
+    window.addEventListener('pageshow', () => { $$('.pills input', dv).forEach(i => i.disabled = false); $('#dv-submit').textContent = 'Send to SMS team'; });
     $('#dv-copy').addEventListener('click', () => {
       const t = `To: ${MAIL} (cc ${CC})\n\n` + text();
       navigator.clipboard && navigator.clipboard.writeText(t).then(() => say('Specification copied'), () => say('Copy did not work in this browser'));

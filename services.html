@@ -213,11 +213,26 @@
     <label><input type="checkbox" id="nd-img" value="High-resolution images" checked> High-resolution images</label>
     <label><input type="checkbox" id="nd-price" value="Price (FOB)"> Price (FOB)</label>
   </div>
-  <footer>
-    <a class="btn send" href="mailto:gd@smsolutions.net.in">Send request by email</a>
-    <button type="button" class="btn ghost" data-copy>Copy list</button>
-    <p class="hint">Opens your email app, addressed to gd@smsolutions.net.in</p>
-  </footer>
+  <form class="rq" id="rq" action="https://formsubmit.co/gd@smsolutions.net.in" method="POST">
+    <input type="hidden" name="_subject" id="rq-subject" value="Swatch request from the website">
+    <input type="hidden" name="_cc" value="info@smsolutions.net.in">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://www.smsolutions.net.in/thanks.html">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="Qualities" id="rq-q">
+    <input type="hidden" name="Send me" id="rq-n">
+    <div class="rq-f">
+      <input id="rq-name" name="Name" placeholder="Name *" autocomplete="name" required>
+      <input id="rq-company" name="Company" placeholder="Company *" autocomplete="organization" required>
+      <input id="rq-email" name="email" type="email" placeholder="Email *" autocomplete="email" required>
+      <input id="rq-country" name="Country" placeholder="Country" autocomplete="country-name">
+      <textarea id="rq-addr" name="Courier address" rows="2" placeholder="Courier address for the swatches"></textarea>
+    </div>
+    <p class="err" id="rq-err" role="alert"></p>
+    <button type="submit" class="btn">Send to SMS team</button>
+    <p class="hint">Sent straight to the SMS team. Prefer email? <a class="send" href="mailto:gd@smsolutions.net.in">Use your email app</a> · <button type="button" class="linkbtn" data-copy>Copy list</button></p>
+  </form>
 </aside>
 <div class="toast" role="status" aria-live="polite"></div>
 <script src="js/fabrics-data.js"></script>

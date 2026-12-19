@@ -414,3 +414,24 @@ h3{font-weight:600}
 .needs label{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer}
 .needs input{width:18px;height:18px;accent-color:var(--blue)}
 textarea,select{font:inherit;color:inherit}
+
+/* v7.3 — direct-send forms */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:#d70015;font-size:14px;min-height:0}
+.err:empty{display:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--link);cursor:pointer;font-size:inherit}
+.linkbtn:hover,.hint a:hover{text-decoration:underline}
+.hint a{color:var(--link)}
+.fields small{color:#aeaeb2}
+.fields input[type=file]{padding:9px 12px;min-height:46px}
+.rq{padding:16px 24px 22px;border-top:1px solid #e8e8ed;display:flex;flex-direction:column;gap:10px}
+.rq-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rq-f input,.rq-f textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;background:#fff}
+.rq-f textarea{grid-column:1/-1;min-height:60px}
+.rq-f input:focus,.rq-f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.14)}
+.rq .btn{width:100%}
+.drawer .needs{border-top:1px solid #e8e8ed}
+.drawer .list{min-height:90px}
+.thanks{min-height:70vh;display:grid;place-items:center;text-align:center}
+.thanks .tick{width:64px;height:64px;border-radius:50%;background:var(--blue);margin:0 auto 26px;position:relative}
+.thanks .tick::after{content:"";position:absolute;left:24px;top:14px;width:13px;height:26px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg)}
