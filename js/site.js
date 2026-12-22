@@ -116,7 +116,7 @@
     return `<div class="dots">${d}${f.ways.length > max ? `<span class="more-n">+${f.ways.length - max}</span>` : ''}</div>`;
   };
   const card = (f, i = 0) => `<a class="pc" href="fabric.html?q=${f.code}" data-code="${f.code}" style="animation-delay:${Math.min(i, 12) * 35}ms">
-    <div class="im"><img src="${T(K(f))}" alt="${esc(f.name)}" loading="lazy" width="480" height="600">${NEWC(f) ? '<span class="badge">New</span>' : ''}
+    <div class="im"><img src="${T(K(f))}" alt="${esc(f.name)}" loading="lazy" width="480" height="600">${f.cr ? '<span class="badge cr">© Our design</span>' : NEWC(f) ? '<span class="badge">New</span>' : ''}
       <button type="button" class="qa" data-add="${f.code}" data-off="+ Swatch" data-on="✓ Added">+ Swatch</button></div>
     <div class="tx"><h4>${esc(f.name)}</h4><span class="cd">${f.code}</span><span class="sp">${esc(spec(f))}</span>${dotsHTML(f)}</div></a>`;
   // hovering a colour dot on a card previews that colour
@@ -230,10 +230,10 @@
     $('.crumbs').innerHTML = `<a href="fabrics.html#collection">Fabrics</a> / <a href="fabrics.html?type=${encodeURIComponent(f.type)}#collection">${esc(f.type)}</a> / ${esc(f.name)}`;
     const ways = f.ways || [];
     const rows = [['Composition', f.comp], ['Construction', f.weave], ['Weight', f.gsm ? f.gsm + ' g/m²' : ''], ['Width', f.width && f.width !== 'On request' ? f.width : ''],
-      ['Yarn', f.yarn], ['Finish', f.finish], ['Suggested use', f.use], ['Colourways', ways.length ? ways.map(w => w.name).join(', ') : ''], ['Supply', 'Greige, PFP / RFD, piece-dyed or finished to your design']].filter(r => r[1]);
+      ['Yarn', f.yarn], ['Finish', f.finish], ['Suggested use', f.use], ['Colourways', ways.length ? ways.map(w => w.name).join(', ') : ''], ['Supply', 'Greige, PFP / RFD, piece-dyed or finished to your design'], ['Martindale', 'Recommendation given on confirmation of the final quality']].filter(r => r[1]);
     pdp.innerHTML = `
       <div class="gal">
-        <div class="zoom" id="zoom" tabindex="0" aria-label="Fabric image. Hover to zoom, click for full screen."><img id="mainimg" src="${L(K(f))}" alt="${esc(f.name)}" width="${f.w}" height="${f.h}"><div class="lens"></div><span class="zhint">Hover to zoom · click for full screen</span></div>
+        <div class="zoom" id="zoom" tabindex="0" aria-label="Fabric image. Hover to zoom, click for full screen."><img id="mainimg" src="${L(K(f))}" alt="${esc(f.name)}" width="${f.w}" height="${f.h}"><div class="lens"></div>${f.cr ? '<span class="wm">© Spend Matters · copyrighted design</span>' : ''}<span class="zhint">Hover to zoom · click for full screen</span></div>
         ${(f.views || []).length || ways.some(w => w.img) ? `<div class="thumbs"><button type="button" class="on" data-ti="-1"><img src="${T(K(f))}" alt="Main view"></button>${(f.views || []).map(v => `<button type="button" data-view="${v.img}"><img src="${T(v.img)}" alt="${esc(v.name)}" title="${esc(v.name)}"></button>`).join('')}${ways.map((w, i) => w.img ? `<button type="button" data-ti="${i}"><img src="${T(w.img)}" alt="${esc(w.name)}"></button>` : '').join('')}</div>` : ''}
       </div>
       <div class="info">
@@ -243,7 +243,8 @@
         ${ways.length ? `<div class="colours"><h6>Colour: <b id="cname">All colours</b></h6><div class="dots">${ways.map((w, i) => `<button type="button" class="dot" style="background:${w.hex}" data-way="${i}" title="${esc(w.name)}" aria-label="${esc(w.name)}"></button>`).join('')}</div></div>` : ''}
         ${f.ok ? `<div class="specs"><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>`
                : `<div class="pending"><b>Full specification on its way</b>Composition, weight and width for this new quality are being confirmed. Add it to your request and we will send the technical data sheet with the swatch.</div>`}
-        <div class="buy"><button type="button" class="btn" id="addbtn" data-add="${f.code}" data-off="Add swatch to request" data-on="✓ Added to request">Add swatch to request</button><button type="button" class="btn ghost" data-open-req>View request</button></div>
+        ${f.cr ? `<div class="crn"><b>© Copyrighted design</b>This design was developed and produced by us for one of our customers. It is shown as an example of what we can make and may not be copied or used for any purpose. We will develop a design for you from your mood board, season or theme.</div>` : ''}
+        <div class="buy"><button type="button" class="btn" id="addbtn" data-add="${f.code}" data-off="${f.cr ? 'Request a similar development' : 'Add swatch to request'}" data-on="✓ Added to request">${f.cr ? 'Request a similar development' : 'Add swatch to request'}</button><button type="button" class="btn ghost" data-open-req>View request</button></div>
         <ul class="assure"><li>Free swatch, labelled with its specification</li><li>Technical data sheet on request</li><li>Mill-direct from our own looms</li><li>AQL 4.0 inspection before shipment</li></ul>
         <div class="pnav"><a href="fabric.html?q=${prev.code}"><img src="${T(prev.code)}" alt="">‹ ${esc(prev.name)}</a><a class="nx" href="fabric.html?q=${next.code}"><img src="${T(next.code)}" alt="">${esc(next.name)} ›</a></div>
       </div>`;
