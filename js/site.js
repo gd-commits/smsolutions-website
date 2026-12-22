@@ -178,7 +178,7 @@
       if (st.sort === 'az') v = [...v].sort((a, b) => a.name.localeCompare(b.name));
       if (st.sort === 'code') v = [...v].sort((a, b) => a.code.localeCompare(b.code));
       if (st.sort === 'feat') { const FT = ['SMS-128', 'SMS-155', 'SMS-149', 'SMS-160', 'SMS-173', 'SMS-164', 'SMS-111', 'SMS-157', 'SMS-175', 'SMS-162', 'SMS-169', 'SMS-153'], ORD = ['Prints', 'Stripes & checks', 'Textures', 'Linens & sheers', 'Plains'];
-        const r = f => FT.includes(f.code) ? FT.indexOf(f.code) : 100 + ORD.indexOf(f.type) * 1000 - +f.code.slice(4);
+        const r = f => FT.includes(f.code) ? FT.indexOf(f.code) : 100 + ORD.indexOf(f.type) * 1000 + (999 - +f.code.slice(4));
         v = [...v].sort((a, b) => r(a) - r(b)); }
       pg.innerHTML = v.length ? v.map(card).join('') : '<p class="empty">No qualities match these filters. <button type="button" class="clearf" data-clear>Clear all filters</button></p>';
       $('#count').textContent = `${v.length} of ${DATA.length} qualities`;
