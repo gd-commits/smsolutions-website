@@ -108,6 +108,14 @@
     $('#rq-subject').value = `Swatch request: ${list.length} ${list.length === 1 ? 'quality' : 'qualities'} – ${v('rq-company')} (website)`;
   });
 
+  /* ---------- v8.3: retry an image once if it fails to load ---------- */
+  document.addEventListener('error', e => {
+    const im = e.target;
+    if (im.tagName !== 'IMG' || im.dataset.retry) return;
+    im.dataset.retry = '1';
+    setTimeout(() => { im.src = im.src.split('?')[0] + '?r=' + Date.now(); }, 400);
+  }, true);
+
   /* ---------- v8: product card ---------- */
   const NEWC = f => +f.code.slice(4) >= 127;
   const dotsHTML = (f, max = 6) => {

@@ -588,3 +588,7 @@ textarea,select{font:inherit;color:inherit}
 .tile .mini{grid-template-columns:repeat(2,1fr);padding:28px 0 0}
 .tile .mini img{aspect-ratio:16/10}
 .tile .mini img:nth-child(1){border-radius:16px 12px 12px 12px}
+/* v8.3 */
+.crband{display:block}
+.crband b{display:block;white-space:normal;margin-bottom:4px;font-size:16px}
+.crband span{display:block}
