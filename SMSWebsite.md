@@ -192,3 +192,10 @@ Fabrics and Services fly-out menus, sticky section sub-nav on Fabrics and Servic
   Fields: subject, from_name, replyto (set to the buyer's email), redirect=/thanks.html, botcheck honeypot.
   Photo upload removed: Splitforms file uploads need a paid plan plus a Storage integration.
   Notification address is set in the Splitforms dashboard (should be gd@smsolutions.net.in).
+
+## v8 (22 Dec 2026) — catalogue redesign (branch v8-catalogue)
+- Removed SMS-112, 115, 119, 120, 121, 125 everywhere.
+- Added SMS-127…179 from the Quality Register (22 Dec 2026). Merged as options/views: 130, 131 → options of 127; 133, 134 → options of 132; 143 → colours of 128; 147 (main photo) and 174 (with backing) → SMS-111. 66 qualities in total.
+- New catalogue: sidebar filters (type, colour, end use, weight, has colours) with live counts, sort, grid size, filter chips.
+- Product page fabric.html?q=CODE: hover zoom to the photo's real resolution, full-screen viewer, colour dots (each colour can be requested separately), specification, related qualities.
+- Images re-cropped 4:5 and sharpened; large (≤1500 px) and thumbnail (-t, 480 px) versions.
