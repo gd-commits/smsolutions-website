@@ -34,7 +34,7 @@ def nav(cur=""):
     ddon=lambda k:' on' if cur==k else ''
     return f'''<header class="gnav">
   <div class="wrap row">
-    <a class="brand" href="index.html" aria-label="Spend Matters Solutions home">{LOGO}<span class="wm"><b>Spend Matters</b><i>Solutions</i></span></a>
+    <a class="brand" href="index.html" aria-label="Spend Matters Solutions home">{LOGO}<span class="wm"><b>SMS</b><i>Spend Matters Solutions</i></span></a>
     <nav class="menu" aria-label="Main">
       <div class="dd{ddon('fabrics')}"><button type="button" aria-haspopup="true" onclick="location.href='fabrics.html'">Fabrics</button>
         <div class="fly"><div class="wrap">
