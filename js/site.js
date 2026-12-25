@@ -242,7 +242,7 @@
     pdp.innerHTML = `
       <div class="gal">
         <div class="zoom" id="zoom" tabindex="0" aria-label="Fabric image. Hover to zoom, click for full screen."><img id="mainimg" src="${L(K(f))}" alt="${esc(f.name)}" width="${f.w}" height="${f.h}"><div class="lens"></div>${f.cr ? '<span class="wm">© Spend Matters · copyrighted design</span>' : ''}<span class="zhint">Hover to zoom · click for full screen</span></div>
-        ${(f.views || []).length || ways.some(w => w.img) ? `<div class="thumbs"><button type="button" class="on" data-ti="-1"><img src="${T(K(f))}" alt="Main view"></button>${(f.views || []).map(v => `<button type="button" data-view="${v.img}"><img src="${T(v.img)}" alt="${esc(v.name)}" title="${esc(v.name)}"></button>`).join('')}${ways.map((w, i) => w.img ? `<button type="button" data-ti="${i}"><img src="${T(w.img)}" alt="${esc(w.name)}"></button>` : '').join('')}</div>` : ''}
+        ${(f.views || []).length || ways.some(w => w.img) ? `<div class="thumbs"><button type="button" class="on" data-ti="-1"><img src="${T(K(f))}" alt="Main view"></button>${(f.views || []).map(v => `<button type="button" data-vimg="${v.img}"><img src="${T(v.img)}" alt="${esc(v.name)}" title="${esc(v.name)}"></button>`).join('')}${ways.map((w, i) => w.img ? `<button type="button" data-ti="${i}"><img src="${T(w.img)}" alt="${esc(w.name)}"></button>` : '').join('')}</div>` : ''}
       </div>
       <div class="info">
         <p class="eyebrow">${f.code} · ${esc(f.type)}${NEWC(f) ? ' · New' : ''}</p>
@@ -295,8 +295,8 @@
       sync();
     }
     pdp.addEventListener('click', e => {
-      const v = e.target.closest('[data-view]');
-      if (v) { pick(-1); src = L(v.dataset.view); main.src = src; setLens(); $$('.thumbs button').forEach(b => b.classList.toggle('on', b === v)); return; }
+      const v = e.target.closest('[data-vimg]');
+      if (v) { pick(-1); src = L(v.dataset.vimg); main.src = src; setLens(); $$('.thumbs button').forEach(b => b.classList.toggle('on', b === v)); return; }
       const d = e.target.closest('.dot,[data-ti]'); if (!d) return;
       pick(d.dataset.way !== undefined ? +d.dataset.way : +d.dataset.ti);
     });
