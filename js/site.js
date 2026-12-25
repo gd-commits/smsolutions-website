@@ -117,7 +117,7 @@
   }, true);
 
   /* ---------- v8: product card ---------- */
-  const NEWC = f => +f.code.slice(4) >= 127;
+  const NEWC = f => ('new' in f) ? !!f.new : +f.code.slice(4) >= 127;
   const dotsHTML = (f, max = 6) => {
     if (!f.ways || !f.ways.length) return '';
     const d = f.ways.slice(0, max).map((w, i) => `<button type="button" class="dot" style="background:${w.hex}" data-way="${i}" title="${esc(w.name)}" aria-label="${esc(w.name)}"></button>`).join('');

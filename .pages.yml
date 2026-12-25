@@ -1,0 +1,60 @@
+# Admin for www.smsolutions.net.in — sign in at https://app.pagescms.org with the GitHub account.
+# Every save goes to GitHub; the "Update fabrics" workflow then resizes photos and rebuilds the pages (about 2 minutes).
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+settings:
+  content:
+    merge: true          # keep technical fields (image sizes etc.) that are not shown in the form
+
+content:
+  - name: fabrics
+    label: Fabric qualities
+    type: file
+    path: data/fabrics.json
+    fields:
+      - name: fabrics
+        label: Qualities
+        list: true
+        type: object
+        fields:
+          - { name: code, label: "Quality code (e.g. SMS-180)", type: string, required: true }
+          - { name: name, label: Quality name, type: string, required: true }
+          - name: type
+            label: Collection
+            type: select
+            options:
+              values: ["Plains", "Linens & sheers", "Textures", "Stripes & checks", "Prints"]
+          - { name: new, label: "Show as New arrival", type: boolean }
+          - { name: show, label: "Show on website", type: boolean, default: true }
+          - { name: photo, label: "Main photo (upload to replace)", type: image, description: "Upload a straight, well-lit photo. It is resized and cropped to 4:5 automatically, with no colour change." }
+          - { name: desc, label: Short description, type: text }
+          - { name: comp, label: Composition, type: string }
+          - { name: weave, label: Weave, type: string }
+          - { name: gsm, label: "Weight (g/m²)", type: number }
+          - { name: yarn, label: Yarn count, type: string }
+          - { name: width, label: Width, type: string }
+          - { name: finish, label: Finish, type: string }
+          - { name: use, label: "End use (text)", type: string }
+          - name: uses
+            label: End uses (filters)
+            type: select
+            options:
+              multiple: true
+              values: ["Curtains", "Upholstery", "Cushions", "Bedcovers"]
+          - name: tone
+            label: Colour families (filters)
+            type: select
+            options:
+              multiple: true
+              values: ["Whites & ivories", "Naturals", "Yellows", "Reds & rusts", "Greens", "Blues", "Greys", "Multicolour"]
+          - { name: cr, label: "Copyrighted design (prints and yarn-dyed patterns)", type: boolean }
+          - name: ways
+            label: Colour options
+            list: true
+            type: object
+            fields:
+              - { name: name, label: Colour name, type: string }
+              - { name: hex, label: "Dot colour (e.g. #a8792c)", type: string }
+              - { name: photo, label: "Photo of this colour (upload)", type: image }

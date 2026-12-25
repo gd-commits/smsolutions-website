@@ -24,7 +24,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-102",
@@ -50,7 +51,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-103",
@@ -76,7 +78,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-104",
@@ -101,7 +104,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-105",
@@ -126,7 +130,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-106",
@@ -152,7 +157,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-107",
@@ -177,7 +183,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-108",
@@ -204,7 +211,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-109",
@@ -230,7 +238,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-110",
@@ -257,7 +266,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 600,
   "h": 750,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-111",
@@ -295,7 +305,8 @@ window.SMS_FABRICS = [
     "name": "Detail",
     "img": "SMS-111"
    }
-  ]
+  ],
+  "new": false
  },
  {
   "code": "SMS-113",
@@ -322,7 +333,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-114",
@@ -350,7 +362,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-116",
@@ -375,7 +388,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-117",
@@ -401,7 +415,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-118",
@@ -428,7 +443,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-122",
@@ -454,7 +470,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": false
+  "cr": false,
+  "new": false
  },
  {
   "code": "SMS-123",
@@ -480,7 +497,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-124",
@@ -506,7 +524,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-126",
@@ -534,7 +553,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 750,
   "h": 937,
-  "cr": true
+  "cr": true,
+  "new": false
  },
  {
   "code": "SMS-127",
@@ -576,7 +596,8 @@ window.SMS_FABRICS = [
   ],
   "w": 1285,
   "h": 1606,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-128",
@@ -664,7 +685,8 @@ window.SMS_FABRICS = [
   "w": 1167,
   "h": 1458,
   "cr": false,
-  "img": "SMS-143"
+  "img": "SMS-143",
+  "new": true
  },
  {
   "code": "SMS-129",
@@ -690,7 +712,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1368,
   "h": 1710,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-132",
@@ -731,7 +754,8 @@ window.SMS_FABRICS = [
   ],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-135",
@@ -757,7 +781,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 933,
   "h": 1167,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-136",
@@ -782,7 +807,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1461,
   "h": 1826,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-137",
@@ -808,7 +834,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1025,
   "h": 1281,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-138",
@@ -833,7 +860,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-139",
@@ -859,7 +887,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-140",
@@ -884,7 +913,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-141",
@@ -910,7 +940,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-142",
@@ -936,7 +967,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1375,
   "h": 1718,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-144",
@@ -961,7 +993,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1286,
   "h": 1607,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-145",
@@ -987,7 +1020,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-146",
@@ -1013,7 +1047,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1232,
   "h": 1540,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-148",
@@ -1039,7 +1074,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-149",
@@ -1083,7 +1119,8 @@ window.SMS_FABRICS = [
   ],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-150",
@@ -1110,7 +1147,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-151",
@@ -1136,7 +1174,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-152",
@@ -1162,7 +1201,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-153",
@@ -1199,7 +1239,8 @@ window.SMS_FABRICS = [
   ],
   "w": 1167,
   "h": 1458,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-154",
@@ -1225,7 +1266,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 639,
   "h": 798,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-155",
@@ -1251,7 +1293,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1469,
   "h": 1836,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-156",
@@ -1278,7 +1321,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1404,
   "h": 1755,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-157",
@@ -1305,7 +1349,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-158",
@@ -1332,7 +1377,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1342,
   "h": 1678,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-159",
@@ -1359,7 +1405,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-160",
@@ -1385,7 +1432,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-161",
@@ -1412,7 +1460,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1500,
   "h": 1874,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-162",
@@ -1438,7 +1487,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-163",
@@ -1464,7 +1514,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1335,
   "h": 1668,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-164",
@@ -1491,7 +1542,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-165",
@@ -1518,7 +1570,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1159,
   "h": 1448,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-166",
@@ -1544,7 +1597,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1159,
   "h": 1448,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-167",
@@ -1570,7 +1624,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1214,
   "h": 1517,
-  "cr": false
+  "cr": false,
+  "new": true
  },
  {
   "code": "SMS-168",
@@ -1596,7 +1651,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1159,
   "h": 1448,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-169",
@@ -1622,7 +1678,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1476,
   "h": 1845,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-170",
@@ -1648,7 +1705,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1357,
   "h": 1697,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-171",
@@ -1675,7 +1733,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1396,
   "h": 1745,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-172",
@@ -1701,7 +1760,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1159,
   "h": 1448,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-173",
@@ -1728,7 +1788,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1261,
   "h": 1576,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-175",
@@ -1770,7 +1831,8 @@ window.SMS_FABRICS = [
   ],
   "w": 1128,
   "h": 1410,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-176",
@@ -1796,7 +1858,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1500,
   "h": 1874,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-177",
@@ -1821,7 +1884,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-178",
@@ -1846,7 +1910,8 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1219,
   "h": 1523,
-  "cr": true
+  "cr": true,
+  "new": true
  },
  {
   "code": "SMS-179",
@@ -1872,6 +1937,7 @@ window.SMS_FABRICS = [
   "ways": [],
   "w": 1167,
   "h": 1458,
-  "cr": true
+  "cr": true,
+  "new": true
  }
 ];
